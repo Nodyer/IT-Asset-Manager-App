@@ -1,3 +1,4 @@
+import 'package:app_am/pages/dataset.dart';
 import 'package:app_am/providers/gps_controller.dart';
 import 'package:app_am/home_page.dart';
 import 'package:app_am/pages/camera.dart';
@@ -32,7 +33,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => GPSController()),
-        ChangeNotifierProvider(create: (context) => UrlProvider('7f8c-177-188-7-250.ngrok-free.app')),
+        ChangeNotifierProvider(create: (context) => UrlProvider('1bf7-187-56-176-83.ngrok-free.app')),
         ChangeNotifierProvider(create: (context) => ServerResponseProvider())
       ],
       child: MaterialApp(
@@ -45,6 +46,7 @@ class MyApp extends StatelessWidget {
           '/about': (context) => const AboutPage(),
           '/display_data': (context) => const DisplayData(),
           '/location': (context) => const LocationPage(),
+          '/dataset': (context) => const DataSetPage(),
         },
       ),
     );

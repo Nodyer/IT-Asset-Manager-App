@@ -6,7 +6,8 @@ import numpy as np
 import io
 import base64
 from datetime import datetime
-from label_identification import preprocessing, labelIdentification, OCR
+#from label_identification import preprocessing, labelIdentification, OCR
+from itassetidentifier import TIAssetIdentifier
 import json
 from sql import DatabaseManager
 
@@ -24,7 +25,6 @@ class LocationUpdate(BaseModel):
 
 @app.post("/camera")
 async def camera(info: FrameData):
-    
     # Converte os dados da imagem codificados em base64 para bytes brutos.
     frame_bytes = base64.b64decode(info.frameData)
 
@@ -34,8 +34,8 @@ async def camera(info: FrameData):
     # Redimensiona o array para ter as dimensões apropriadas da imagem (altura, largura, canais).
     image_np = image_np.reshape((info.height, info.width, -1))
 
-    #current_time = datetime.now().strftime("%Y%m%d%H%M%S")
-    #cv2.imwrite(f"./images/img_{current_time}.jpeg", image_np)
+    # current_time = datetime.now().strftime("%Y%m%d%H%M%S")
+    # cv2.imwrite(f"./images/img_{current_time}.jpeg", image_np)
 
     # chars, numbers = OCR(image_np)
     # if chars != 0 or numbers != 0:
@@ -45,14 +45,17 @@ async def camera(info: FrameData):
     # else:
     #     return {"Camera": "Fail"}
 
+    ti_asset_identifier = TIAssetIdentifier()
+    code = ti_asset_identifier.identify_ti_assets(image_np)
+
     try:
-        it_asset = db_manager.get_asset_by_code('031234')
+        it_asset = db_manager.get_asset_by_code(code)
         print("Informações do ativo de TI:")
         print(it_asset)
         return it_asset
     except HTTPException as e:
         # Retorna a resposta HTTP 404 se o ativo não for encontrado
-        return JSONResponse(status_code=404, content={"detail": f"Ativo de TI com código '016082' não foi encontrado."})
+        return JSONResponse(status_code=404, content={"detail": f"Ativo de TI com código {code} não foi encontrado."})
 
 @app.get("/it_asset/{it_asset_code}")
 async def read_it_asset(it_asset_code: str):

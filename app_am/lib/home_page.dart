@@ -51,17 +51,22 @@ class _MyHomePageState extends State<MyHomePage> {
             ],
           ),
           Positioned(
-            bottom: 265,
+            bottom: 217,
             child: Column(
               children: [
                   OutlinedButton(
                     onPressed: () => Navigator.of(context).pushNamed('/display_data'),
                     style: OutlinedButton.styleFrom(fixedSize: const Size(300, 30)),
                     child: const Text('TUTORIAL')),
+                  ElevatedButton(
+                    onPressed: () => Navigator.of(context).pushNamed('/dataset'),
+                    style: ElevatedButton.styleFrom(
+                      fixedSize: const Size(300, 30),
+                    ), child: const Text('DATASET')),
                   OutlinedButton(
                     onPressed: () => Navigator.of(context).pushNamed('/about'),
                     style: OutlinedButton.styleFrom(fixedSize: const Size(300, 30)),
-                    child: const Text('SOBRE'))
+                    child: const Text('SOBRE')),
               ],
             ))
         ]),

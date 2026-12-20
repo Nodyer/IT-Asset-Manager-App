@@ -22,11 +22,11 @@ class _CameraPageState extends State<CameraPage> {
   CameraController? controller;
   bool _isFlashOn = false;
   Size? size;
-  double initialZoom = 1.2;
+  double initialZoom = 1.5; //1.2
   double widthBox = 920;
   double heightBox = 360;
   int frameCounter = 0;
-  bool _isSendingImage = false;
+  bool _isSendingImage = true;
 
   @override
   void initState() {
@@ -150,8 +150,8 @@ class _CameraPageState extends State<CameraPage> {
       Uint8List croppedBytes = _cropImageBytes(image, cropX, cropY, widthBox.toInt(), heightBox.toInt());
       String base64String = base64.encode(croppedBytes);
       
-     if (!_isSendingImage && mounted) {
-        _isSendingImage = true;
+     if (_isSendingImage && mounted) {
+        _isSendingImage = false;
         _send(base64String, widthBox.toInt(), heightBox.toInt());
       }
     }
@@ -181,6 +181,8 @@ class _CameraPageState extends State<CameraPage> {
     "height": height,
     });
 
+    debugPrint(jsonData);
+
     final urlProvider = Provider.of<UrlProvider>(context, listen: false).baseUrl;
     var url = Uri.https(urlProvider, '/camera');
     final response = await http.post(url,
@@ -201,9 +203,10 @@ class _CameraPageState extends State<CameraPage> {
       showToast('Erro: O servidor está offline');
       Navigator.of(context).pop();
     } else if (response.statusCode == 404) {
-      debugPrint("Erro 502: Server Down.");
-      showToast('Erro: URL do servidor está incorreto');
-      Navigator.of(context).pop();
+      debugPrint("Erro 404: Erro no reconhecimento da TAG.");
+      // showToast('Erro: Erro no reconhecimento da TAG');
+      _isSendingImage = true;
+      //Navigator.of(context).pop();
     } else {
       debugPrint('Error sending image to the server. Status code: ${response.statusCode}');
     }

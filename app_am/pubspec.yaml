@@ -50,6 +50,11 @@ dependencies:
   # uso da camera
   camera: ^0.10.5+5
 
+  # salvar imagens na galeria
+  image_gallery_saver: ^2.0.3
+  path_provider: ^2.1.3
+  permission_handler: ^10.4.5
+
   # uso do gps
   geolocator: ^10.1.0
 
